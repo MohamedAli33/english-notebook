@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">En</span>
+        <div>
+          <strong>English Notebook</strong>
+          <small class="ar">كشكول الإنجليزي بتاعي</small>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab" data-tab="english">
+          <i class="tab-ico" aria-hidden="true">📘</i>
+          <span>Learn English</span><small class="ar">تعلم الإنجليزي</small>
+          <em class="count" id="count-english">0</em>
+        </button>
+        <button class="tab" data-tab="interview">
+          <i class="tab-ico" aria-hidden="true">💼</i>
+          <span>Interview Q&amp;A</span><small class="ar">أسئلة إنترفيو داتا</small>
+          <em class="count" id="count-interview">0</em>
+        </button>
+        <button class="tab" data-tab="phrases">
+          <i class="tab-ico" aria-hidden="true">💬</i>
+          <span>Key Phrases</span><small class="ar">أهم الجمل</small>
+          <em class="count" id="count-phrases">0</em>
+        </button>
+        <button class="tab" data-tab="tips">
+          <i class="tab-ico" aria-hidden="true">💡</i>
+          <span>Tips</span><small class="ar">نصايح للتعلم</small>
+          <em class="count" id="count-tips">0</em>
+        </button>
+      </nav>
+
+      <div class="gsearch" role="search">
+        <span class="gs-icon" aria-hidden="true">🔎</span>
+        <input type="search" id="global-search" autocomplete="off"
+               placeholder="دوّر على كلمة… Search any word" aria-label="Search all words">
+        <div class="gs-results" id="gs-results" hidden></div>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="settings-toggle" title="إعدادات الصوت" aria-label="Voice settings" aria-expanded="false">🔊</button>
+        <button class="icon-btn" id="theme-toggle" title="فاتح / غامق" aria-label="Toggle theme">◐</button>
+      </div>
+
+      <div class="voice-ctrls" id="voice-ctrls">
+        <label class="ctrl" title="الصوت">
+          <span aria-hidden="true">🗣️</span>
+          <select id="voice-select" aria-label="Voice"></select>
+        </label>
+        <label class="ctrl" title="سرعة القراية">
+          <span aria-hidden="true">⏱️</span>
+          <select id="rate-select" aria-label="Speed">
+            <option value="0.6">0.6×</option>
+            <option value="0.75">0.75×</option>
+            <option value="0.9">0.9×</option>
+            <option value="1">1×</option>
+            <option value="1.15">1.15×</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== 1) Learn English ========== -->
+    <section class="panel" id="panel-english" hidden>
+      <div class="panel-head">
+        <div>
+          <h1>Learn English</h1>
+          <p class="ar sub">الدروس والقواعد والكلمات اللي اتعلمتها — عدّي بالماوس على أي جملة عليها خط عشان تشوف معناها.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" class="search" data-for="english" placeholder="Search… / دوّر">
+        <div class="chips" id="chips-english"></div>
+      </div>
+      <div class="list" id="list-english"></div>
+    </section>
+
+    <!-- ========== 2) Data Analysis Interview ========== -->
+    <section class="panel" id="panel-interview" hidden>
+      <div class="panel-head">
+        <div>
+          <h1>Data Analysis Interview</h1>
+          <p class="ar sub">اختار القسم: SQL أو Power BI أو Python أو Excel — اسمع السؤال، جاوب بصوتك، وبعدين اسمع الإجابة الصح.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="practice-mode">
+          <span class="ar">وضع التمرين (خبّي الإجابات)</span>
+        </label>
+      </div>
+      <div class="subtabs" id="chips-interview" role="tablist" aria-label="Interview topics"></div>
+      <div class="toolbar">
+        <input type="search" class="search" data-for="interview" placeholder="Search… / دوّر">
+        <span class="progress ar" id="progress-interview"></span>
+      </div>
+      <div class="list" id="list-interview"></div>
+    </section>
+
+    <!-- ========== 3) Key Phrases ========== -->
+    <section class="panel" id="panel-phrases" hidden>
+      <div class="panel-head">
+        <div>
+          <h1>Key Phrases</h1>
+          <p class="ar sub">أهم الجمل اللي لازم تبقى على لسانك — دوس 🔊 تسمع النطق.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" class="search" data-for="phrases" placeholder="Search… / دوّر">
+        <div class="chips" id="chips-phrases"></div>
+        <span class="progress ar" id="progress-phrases"></span>
+      </div>
+      <div class="list grid" id="list-phrases"></div>
+    </section>
+
+    <!-- ========== 4) Tips ========== -->
+    <section class="panel" id="panel-tips" hidden>
+      <div class="panel-head">
+        <div>
+          <h1>Tips to Learn Faster</h1>
+          <p class="ar sub">نصايح عملية تخليك تتعلم أسرع وتحفظ أكتر.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" class="search" data-for="tips" placeholder="Search… / دوّر">
+        <div class="chips" id="chips-tips"></div>
+      </div>
+      <div class="list grid" id="list-tips"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer ar">كل ما تتعلم حاجة جديدة ابعتها وهتتضاف هنا ✍️</footer>
+
+  <!-- Data files: add your content here -->
+  <script src="js/data/english.js"></script>
+  <script src="js/data/interview.js"></script>
+  <script src="js/data/phrases.js"></script>
+  <script src="js/data/tips.js"></script>
+  <!-- App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
