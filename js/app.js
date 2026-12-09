@@ -130,15 +130,21 @@
       });
     },
 
+    run: 0,
+    timer: null,
+
     stop() {
+      this.run++;                       // cancels any pending sentence / pause
+      clearTimeout(this.timer);
       if (this.ok) speechSynthesis.cancel();
-      this.els.forEach((el) => el.classList.remove('speaking'));
+      this.els.forEach((el) => el.classList.remove('speaking', 'your-turn'));
       if (this.btn) this.btn.classList.remove('playing');
       this.btn = null; this.els = [];
     },
 
-    /* speak a list of elements one by one, highlighting each */
-    speak(els, btn) {
+    /* speak elements one after another, highlighting each.
+       shadow: after every sentence, pause so you can repeat it out loud */
+    speak(els, btn, opts = {}) {
       if (!this.ok) { alert('المتصفح ده مش بيدعم القراية بالصوت. جرّب Chrome أو Edge.'); return; }
       const sameBtn = btn && btn === this.btn;
       this.stop();
@@ -147,19 +153,41 @@
       if (!els.length) return;
       this.btn = btn; this.els = els;
       if (btn) btn.classList.add('playing');
-      els.forEach((el, i) => {
+      const run = this.run;
+
+      const finish = () => {
+        if (run !== this.run) return;
+        if (btn) btn.classList.remove('playing');
+        this.btn = null; this.els = [];
+      };
+      const next = (i) => {
+        if (run !== this.run) return;
+        if (i >= els.length) return finish();
+        const el = els[i];
         const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, ' ').trim());
         u.lang = (this.voice && this.voice.lang) || 'en-US';
         if (this.voice) u.voice = this.voice;
         u.rate = this.rate;
-        u.onstart = () => el.classList.add('speaking');
+        let t0 = Date.now();
+        u.onstart = () => { t0 = Date.now(); el.classList.add('speaking'); };
+        let done = false;
         const end = () => {
+          if (done || run !== this.run) return;
+          done = true;
           el.classList.remove('speaking');
-          if (i === els.length - 1 && this.btn === btn) { if (btn) btn.classList.remove('playing'); this.btn = null; this.els = []; }
+          if (opts.shadow) {
+            // your turn: wait about as long as the sentence took, plus a little
+            const wait = Math.max(1800, (Date.now() - t0) * 1.3 + 600);
+            el.classList.add('your-turn');
+            this.timer = setTimeout(() => { el.classList.remove('your-turn'); next(i + 1); }, wait);
+          } else {
+            next(i + 1);
+          }
         };
         u.onend = end; u.onerror = end;
         speechSynthesis.speak(u);
-      });
+      };
+      next(0);
     },
   };
 
@@ -169,7 +197,7 @@
     if (!b) return;
     e.preventDefault();
     const scope = b.closest('[data-card]') || document;
-    Speech.speak($$(b.dataset.say, scope), b);
+    Speech.speak($$(b.dataset.say, scope), b, { shadow: b.hasAttribute('data-shadow') });
   });
 
   /* =========================================================
@@ -183,6 +211,7 @@
   };
   const LABEL = { english: 'Learn English · الدروس', interview: 'Interview · الإنترفيو', phrases: 'Phrases · الجمل', tips: 'Tips · النصايح' };
   const INTERVIEW_TOPICS = [
+    { id: 'HR', icon: '🙋' },
     { id: 'SQL', icon: '🗄️' },
     { id: 'Power BI', icon: '📊' },
     { id: 'Python', icon: '🐍' },
@@ -315,11 +344,16 @@
         <div class="qa-actions">
           <button class="btn primary" data-say=".q-text">🔊 <span class="btn-en">Question</span> <span class="ar">اسمع السؤال</span></button>
           <button class="btn" data-say=".a-line">🔊 <span class="btn-en">Answer</span> <span class="ar">اسمع الإجابة</span></button>
+          <button class="btn shadow-btn" data-say=".a-line" data-shadow title="بيقرا جملة ويسكت عشان تقولها وراه">🎧 <span class="btn-en">Shadowing</span> <span class="ar">قول وراه</span></button>
           <button class="btn toggle-answer" data-toggle>${practice ? '👁 Show answer' : '🙈 Hide answer'}</button>
         </div>
         <div class="answer"${practice ? ' hidden' : ''}>
           <div class="answer-label">Answer</div>
-          ${answer.map((a) => `<p><span class="a-line">${line(a)}</span></p>`).join('')}
+          ${answer.map((a) => `
+            <div class="a-row" data-card>
+              <button class="say say-sm" data-say=".a-line" title="اسمع الجملة دي بس">🔊</button>
+              <p><span class="a-line">${line(a)}</span></p>
+            </div>`).join('')}
           ${it.code ? `<pre class="code" dir="ltr"><code>${esc(it.code)}</code></pre>` : ''}
           ${it.tip ? `<div class="tip-box ar">💡 ${md(it.tip)}</div>` : ''}
         </div>

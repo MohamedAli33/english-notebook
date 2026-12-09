@@ -199,7 +199,7 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
 .chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 /* Interview sub-sections */
 .subtabs {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;
   margin-bottom: 14px;
 }
 .chip.subtab {
@@ -215,7 +215,9 @@ mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inhe
 }
 .chip.subtab.active em { background: rgba(255, 255, 255, .25); color: inherit; }
 @media (max-width: 560px) {
-  .subtabs { grid-template-columns: repeat(2, 1fr); }
+  .subtabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding: 0 12px 2px; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .chip.subtab { flex: 0 0 auto; }
 }
 
 pre.code {
@@ -330,6 +332,21 @@ th { background: var(--surface-2); font-weight: 600; }
 }
 .answer-label { font-size: 12px; font-weight: 700; color: var(--green); letter-spacing: .05em; text-transform: uppercase; }
 .answer p { margin: 6px 0; }
+.a-row { display: flex; align-items: flex-start; gap: 8px; }
+.a-row p { margin: 5px 0; flex: 1; }
+.say.say-sm { width: 26px; height: 26px; font-size: 12px; border-radius: 7px; margin-top: 4px; }
+.shadow-btn.playing { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* Shadowing: highlight the sentence you should repeat now */
+.your-turn {
+  background: color-mix(in srgb, var(--green) 22%, transparent);
+  border-radius: 4px;
+}
+.your-turn::after {
+  content: "  🎤 دورك";
+  font-family: var(--font-ar); font-size: .8em; font-weight: 700;
+  color: var(--green); white-space: nowrap;
+}
 .tip-box { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
 /* Phrases */
@@ -450,7 +467,6 @@ th { background: var(--surface-2); font-weight: 600; }
   .qa-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .qa-actions .btn { justify-content: center; padding: 8px 6px; }
   .qa-actions .btn-en { display: none; }
-  .qa-actions .toggle-answer { grid-column: 1 / -1; }
   .answer { padding: 12px; }
   pre.code { font-size: 12.5px; padding: 8px 10px; }
 

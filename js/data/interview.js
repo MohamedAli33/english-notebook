@@ -22,6 +22,36 @@
 
 window.INTERVIEW_QUESTIONS = [
 
+  /* ===================== HR / About me ===================== */
+  {
+    category: "HR",
+    level: "Must know",
+    q: "Tell me about yourself.",
+    qAr: "احكيلي عن نفسك.",
+    a: [
+      { en: "Hi, my name is Mohamed Ali.", ar: "أهلاً، اسمي محمد علي." },
+      { en: "I'm a data analyst, and I'm [[Microsoft certified|معايا شهادة معتمدة من Microsoft]] in Power BI.", ar: "أنا داتا أناليست، ومعايا شهادة Microsoft في Power BI." },
+      { en: "In my last job at Kalma, I built [[inventory|المخزون]] and [[procurement|المشتريات]] reports using SQL, Power BI and Excel.", ar: "في آخر شغلانة ليا في كالما، عملت ريبورتات للمخزون والمشتريات باستخدام SQL و Power BI و Excel." },
+      { en: "My main project was an inventory report for twelve sites.", ar: "أهم مشروع عملته كان ريبورت مخزون لـ 12 موقع." },
+      { en: "It showed [[daily usage|الاستهلاك اليومي]] and [[when to order|إمتى نطلب بضاعة]].", ar: "كان بيوضح الاستهلاك اليومي وإمتى نطلب." },
+      { en: "That's very close to [[demand planning|تخطيط الطلب — توقّع الاحتياج قبل ما يحصل]], so I'm excited about this [[role|الوظيفة]].", ar: "وده قريب جداً من تخطيط الطلب، عشان كده أنا متحمس للوظيفة دي." }
+    ],
+    tip: "الترتيب: إنت مين دلوقتي ← عملت إيه قبل كده (مع رقم: 12 موقع) ← ليه الوظيفة دي مناسبة ليك. خليها أقل من دقيقة."
+  },
+  {
+    category: "HR",
+    level: "Must know",
+    q: "Why should we hire you?",
+    qAr: "ليه المفروض نعيّنك؟",
+    a: [
+      { en: "I have strong skills in Excel, SQL and Power BI.", ar: "عندي مهارات قوية في Excel و SQL و Power BI." },
+      { en: "I learn fast, and I always [[focus on the business problem|أركز على مشكلة الشغل نفسها]], not just the tools.", ar: "بتعلم بسرعة، ودايماً بركز على مشكلة البيزنس نفسها، مش الأدوات وبس." },
+      { en: "For example, I built a [[budget report|ريبورت الميزانية]] that [[updates automatically|بيتحدّث لوحده]], so managers didn't have to wait for the system.", ar: "مثلاً، عملت ريبورت ميزانية بيتحدّث لوحده، فالمديرين مبقوش مستنيين السيستم." },
+      { en: "I'm ready to start [[immediately|على طول / فوراً]], and I'll [[give my best|أدّي أحسن ما عندي]] from day one.", ar: "أنا جاهز أبدأ على طول، وهدّي أحسن ما عندي من أول يوم." }
+    ],
+    tip: "الترتيب: مهاراتك ← نقطة قوة فيك ← مثال حقيقي ← إنك جاهز تبدأ. المثال هو أهم جزء لأنه بيثبت كلامك."
+  },
+
   /* ======================= SQL ======================= */
   {
     category: "SQL",
