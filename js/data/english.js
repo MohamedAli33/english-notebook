@@ -264,5 +264,321 @@ window.ENGLISH_LESSONS = [
       },
       { type: "note", text: "حالة خاصة: لو **Who** أو **What** هما الفاعل نفسه مش بنحط do / did: [[Who called you?|مين اللي كلمك؟]] مش Who did call you." }
     ]
+  },
+
+  /* =========================================================
+     PRONUNCIATION — النطق
+     في كل كلمة: النطق بحروف عربية — المعنى
+     دوس 🔊 تسمع الكلمة والمثال، ويُفضّل على سرعة 0.75×
+     ========================================================= */
+
+  /* ---------------------------------------------------------
+     Pronunciation 1) Endings
+     --------------------------------------------------------- */
+  {
+    title: "Tricky Endings: -tion, -sion, -ture, -age…",
+    titleAr: "نهايات الكلمات اللي بتتنطق غير ما بتتكتب",
+    category: "Pronunciation",
+    content: [
+      { type: "text", text: "نهاية الكلمة كتير بتتنطق مختلف خالص عن حروفها. احفظ النهاية مرة واحدة وهتعرف تنطق مئات الكلمات." },
+      { type: "table",
+        head: [{ en: "Ending", ar: "النهاية" }, { en: "Sounds like", ar: "بتتنطق" }, { en: "Example", ar: "مثال" }],
+        rows: [
+          ["-tion", "شِن", { en: "station", ar: "ستيشِن" }],
+          ["-sion (بعد حرف متحرك)", "ژِن", { en: "decision", ar: "ديسيژِن" }],
+          ["-sion / -ssion (بعد ساكن)", "شِن", { en: "discussion", ar: "دِسكَشِن" }],
+          ["-cial / -tial", "شَل", { en: "special", ar: "سبيشَل" }],
+          ["-cian", "شِن", { en: "technician", ar: "تِكنيشِن" }],
+          ["-ture", "تشَر", { en: "picture", ar: "بيكتشَر" }],
+          ["-ous", "أس", { en: "famous", ar: "فيمَس" }],
+          ["-age (آخر الكلمة)", "إدج", { en: "average", ar: "آفرِدج" }]
+        ]
+      },
+
+      { type: "heading", en: "-tion = شِن", ar: "أشهر نهاية في الإنجليزي" },
+      { type: "vocab", items: [
+        { word: "Station", meaning: "ستيشِن — محطة",
+          examples: [{ en: "The station is near my house.", ar: "المحطة جنب بيتي." }] },
+        { word: "Information", meaning: "إنفورميشِن — معلومات",
+          examples: [{ en: "I need more information about the data.", ar: "محتاج معلومات أكتر عن الداتا." }] },
+        { word: "Position", meaning: "بوزيشِن — وظيفة / مكان",
+          examples: [{ en: "I'm applying for the data analyst position.", ar: "بقدّم على وظيفة الداتا أناليست." }] },
+        { word: "Education", meaning: "إيجوكيشِن — تعليم",
+          examples: [{ en: "Tell me about your education.", ar: "احكيلي عن تعليمك." }] },
+        { word: "Calculation", meaning: "كالكيوليشِن — حسبة",
+          examples: [{ en: "This calculation is wrong.", ar: "الحسبة دي غلط." }] },
+        { word: "Question", meaning: "كوِسشِن — سؤال", use: "استثناء: بعد حرف s النهاية بتبقى «تشِن» مش «شِن»",
+          examples: [{ en: "Can I ask a question?", ar: "ممكن أسأل سؤال؟" }] }
+      ]},
+
+      { type: "heading", en: "-sion = ژِن أو شِن", ar: "حسب الحرف اللي قبلها" },
+      { type: "vocab", items: [
+        { word: "Decision", meaning: "ديسيژِن — قرار", use: "قبلها حرف متحرك ← ژ",
+          examples: [{ en: "Data helps us make better decisions.", ar: "الداتا بتساعدنا ناخد قرارات أحسن." }] },
+        { word: "Version", meaning: "ڤيرژِن — نسخة / إصدار",
+          examples: [{ en: "Use the latest version of Power BI.", ar: "استخدم آخر إصدار من Power BI." }] },
+        { word: "Discussion", meaning: "دِسكَشِن — نقاش", use: "قبلها ss ← ش",
+          examples: [{ en: "We had a long discussion about the report.", ar: "عملنا نقاش طويل عن الريبورت." }] },
+        { word: "Extension", meaning: "إكستِنشِن — امتداد", use: "قبلها n ← ش",
+          examples: [{ en: "Save the file with a CSV extension.", ar: "احفظ الملف بامتداد CSV." }] }
+      ]},
+
+      { type: "heading", en: "-cial / -tial / -cian = شَل / شِن", ar: "" },
+      { type: "vocab", items: [
+        { word: "Special", meaning: "سبيشَل — مميز",
+          examples: [{ en: "This is a special report for managers.", ar: "ده ريبورت مخصوص للمديرين." }] },
+        { word: "Financial", meaning: "فاينانشَل — مالي",
+          examples: [{ en: "I built financial reports in Excel.", ar: "عملت ريبورتات مالية في Excel." }] },
+        { word: "Essential", meaning: "إسِنشَل — أساسي",
+          examples: [{ en: "SQL is essential for data analysts.", ar: "الـ SQL أساسي للداتا أناليست." }] },
+        { word: "Potential", meaning: "بوتِنشَل — محتمل / إمكانية",
+          examples: [{ en: "We found a potential problem in the data.", ar: "لقينا مشكلة محتملة في الداتا." }] }
+      ]},
+
+      { type: "heading", en: "-ture = تشَر  ·  -ous = أس  ·  -age = إدج", ar: "" },
+      { type: "vocab", items: [
+        { word: "Picture", meaning: "بيكتشَر — صورة",
+          examples: [{ en: "This chart gives a clear picture.", ar: "التشارت ده بيدّي صورة واضحة." }] },
+        { word: "Future", meaning: "فيوتشَر — المستقبل",
+          examples: [{ en: "Where do you see yourself in the future?", ar: "شايف نفسك فين في المستقبل؟" }] },
+        { word: "Feature", meaning: "فيتشَر — ميزة / خاصية",
+          examples: [{ en: "This is a new feature in Excel.", ar: "دي ميزة جديدة في Excel." }] },
+        { word: "Various", meaning: "ڤيريَس — متنوع",
+          examples: [{ en: "I worked with various data sources.", ar: "اشتغلت مع مصادر داتا متنوعة." }] },
+        { word: "Previous", meaning: "بريڤيَس — السابق",
+          examples: [{ en: "In my previous job, I used Power BI.", ar: "في شغلي اللي فات كنت بستخدم Power BI." }] },
+        { word: "Average", meaning: "آفرِدج — متوسط", use: "مش «آفريج»",
+          examples: [{ en: "The average sales increased.", ar: "متوسط المبيعات زاد." }] },
+        { word: "Percentage", meaning: "برسِنتِدج — نسبة مئوية",
+          examples: [{ en: "What percentage of orders were late?", ar: "كام في المية من الأوردرات اتأخرت؟" }] },
+        { word: "Message", meaning: "مِسِدج — رسالة",
+          examples: [{ en: "I'll send you a message.", ar: "هبعتلك رسالة." }] }
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------
+     Pronunciation 2) -ED endings
+     --------------------------------------------------------- */
+  {
+    title: "-ED Endings: t / d / id",
+    titleAr: "إزاي تنطق ed في آخر الفعل الماضي",
+    category: "Pronunciation",
+    content: [
+      { type: "text", text: "الـ **ed** ليها 3 أصوات بس. أشهر غلطة إنك تنطقها «إد» في كل الأفعال: worked بتتنطق «ووركت» مش «وورك-إد»." },
+      { type: "table",
+        head: [{ en: "Sound", ar: "الصوت" }, { en: "When", ar: "إمتى" }, { en: "Examples", ar: "أمثلة" }],
+        rows: [
+          ["/t/  ت", "بعد p, k, s, sh, ch, f, x", "worked, helped, finished"],
+          ["/d/  د", "بعد باقي الأصوات (حروف متحركة و b, g, l, m, n, v, z…)", "played, called, used"],
+          ["/ɪd/  إد", "بعد t أو d بس", "wanted, needed, updated"]
+        ]
+      },
+      { type: "vocab", items: [
+        { word: "Worked", meaning: "ووركت — اشتغل",
+          examples: [{ en: "I worked as a data analyst.", ar: "اشتغلت داتا أناليست." }] },
+        { word: "Helped", meaning: "هِلبت — ساعد",
+          examples: [{ en: "The report helped managers decide faster.", ar: "الريبورت ساعد المديرين ياخدوا القرار أسرع." }] },
+        { word: "Finished", meaning: "فينِشت — خلّص",
+          examples: [{ en: "I finished the dashboard yesterday.", ar: "خلّصت الداشبورد امبارح." }] },
+        { word: "Called", meaning: "كولد — اتصل",
+          examples: [{ en: "The manager called me.", ar: "المدير كلمني." }] },
+        { word: "Used", meaning: "يوزد — استخدم",
+          examples: [{ en: "I used SQL to clean the data.", ar: "استخدمت SQL عشان أنضّف الداتا." }] },
+        { word: "Analyzed", meaning: "آنالايزد — حلّل",
+          examples: [{ en: "I analyzed sales data for twelve sites.", ar: "حللت داتا مبيعات لـ 12 موقع." }] },
+        { word: "Wanted", meaning: "وونتِد — كان عاوز",
+          examples: [{ en: "I wanted to learn Python.", ar: "كنت عاوز أتعلم Python." }] },
+        { word: "Needed", meaning: "نيدِد — احتاج",
+          examples: [{ en: "We needed a daily report.", ar: "كنا محتاجين ريبورت يومي." }] },
+        { word: "Updated", meaning: "أبديتِد — حدّث",
+          examples: [{ en: "The report updated automatically.", ar: "الريبورت اتحدّث لوحده." }] },
+        { word: "Created", meaning: "كريّيتِد — عمل / أنشأ",
+          examples: [{ en: "I created a new dashboard.", ar: "عملت داشبورد جديد." }] }
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------
+     Pronunciation 3) Silent letters
+     --------------------------------------------------------- */
+  {
+    title: "Silent Letters",
+    titleAr: "حروف مكتوبة بس مش بتتنطق",
+    category: "Pronunciation",
+    content: [
+      { type: "text", text: "الحرف اللي بين القوسين في كل كلمة **مش بيتنطق خالص**." },
+      { type: "vocab", items: [
+        { word: "Know", meaning: "نو — يعرف", use: "(k) ساكتة قبل n",
+          examples: [{ en: "I know how to use Power BI.", ar: "أنا بعرف أستخدم Power BI." }] },
+        { word: "Knowledge", meaning: "نولِدج — معرفة", use: "(k) ساكتة",
+          examples: [{ en: "I have good knowledge of SQL.", ar: "عندي معرفة كويسة بالـ SQL." }] },
+        { word: "Write", meaning: "رايت — يكتب", use: "(w) ساكتة قبل r",
+          examples: [{ en: "I write SQL queries every day.", ar: "بكتب SQL queries كل يوم." }] },
+        { word: "Wrong", meaning: "رونج — غلط", use: "(w) ساكتة",
+          examples: [{ en: "The total is wrong.", ar: "الإجمالي غلط." }] },
+        { word: "Answer", meaning: "آنسَر — إجابة", use: "(w) ساكتة",
+          examples: [{ en: "That's a good answer.", ar: "دي إجابة حلوة." }] },
+        { word: "Hour", meaning: "آوَر — ساعة", use: "(h) ساكتة — وعشان كده بنقول an hour",
+          examples: [{ en: "The meeting is in an hour.", ar: "الميتنج كمان ساعة." }] },
+        { word: "Honest", meaning: "أونِست — صريح / أمين", use: "(h) ساكتة",
+          examples: [{ en: "To be honest, I'm still learning Python.", ar: "بصراحة، لسه بتعلم Python." }] },
+        { word: "Should / Could / Would", meaning: "شود / كود / وود", use: "(l) ساكتة",
+          examples: [{ en: "You should check the data first.", ar: "المفروض تراجع الداتا الأول." }] },
+        { word: "Walk / Talk", meaning: "ووك / توك — يمشي / يتكلم", use: "(l) ساكتة",
+          examples: [{ en: "Let me walk you through the dashboard.", ar: "خليني أشرحلك الداشبورد خطوة خطوة." }] },
+        { word: "Listen", meaning: "لِسِن — يسمع", use: "(t) ساكتة",
+          examples: [{ en: "Listen and repeat.", ar: "اسمع وكرر." }] },
+        { word: "Often", meaning: "أوفِن — كتير / غالباً", use: "(t) غالباً ساكتة",
+          examples: [{ en: "How often do you update the report?", ar: "بتحدّث الريبورت كل قد إيه؟" }] },
+        { word: "Design / Sign", meaning: "ديزاين / ساين — تصميم / يمضي", use: "(g) ساكتة قبل n",
+          examples: [{ en: "I designed the report layout.", ar: "صممت شكل الريبورت." }] },
+        { word: "Doubt / Debt", meaning: "داوت / دِت — شك / دَين", use: "(b) ساكتة",
+          examples: [{ en: "No doubt, the data is correct.", ar: "من غير شك، الداتا مظبوطة." }] },
+        { word: "Night / Right", meaning: "نايت / رايت — ليل / صح", use: "(gh) ساكتة",
+          examples: [{ en: "You're right.", ar: "عندك حق." }] },
+        { word: "Wednesday", meaning: "وينزداي — الأربع", use: "أول (d) ساكتة",
+          examples: [{ en: "The meeting is on Wednesday.", ar: "الميتنج يوم الأربع." }] },
+        { word: "Business", meaning: "بيزنِس — شغل / بيزنس", use: "(i) الأولى ساكتة",
+          examples: [{ en: "I focus on the business problem.", ar: "بركز على مشكلة البيزنس." }] },
+        { word: "Receipt", meaning: "ريسيت — إيصال", use: "(p) ساكتة",
+          examples: [{ en: "Can I have the receipt?", ar: "ممكن الإيصال؟" }] }
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------
+     Pronunciation 4) Letter combinations
+     --------------------------------------------------------- */
+  {
+    title: "Letter Combinations: ph, ch, gh, qu, c, g",
+    titleAr: "حروف لما تيجي مع بعض بتتنطق صوت تاني",
+    category: "Pronunciation",
+    content: [
+      { type: "table",
+        head: [{ en: "Letters", ar: "الحروف" }, { en: "Sound", ar: "الصوت" }, { en: "Example", ar: "مثال" }],
+        rows: [
+          ["ph", "ف", { en: "graph", ar: "جراف" }],
+          ["ch (عادة)", "تش", { en: "chart", ar: "تشارت" }],
+          ["ch (كلمات يونانية)", "ك", { en: "schedule", ar: "سكِجول" }],
+          ["ch (كلمات فرنساوي)", "ش", { en: "machine", ar: "مَشين" }],
+          ["gh (آخر الكلمة)", "ف أو ساكتة", { en: "enough", ar: "إناف" }],
+          ["qu", "كو", { en: "query", ar: "كويري" }],
+          ["c + e / i / y", "س", { en: "process", ar: "بروسِس" }],
+          ["g + e / i / y", "ج (غالباً)", { en: "general", ar: "جِنرَل" }]
+        ]
+      },
+      { type: "vocab", items: [
+        { word: "Graph", meaning: "جراف — رسم بياني", use: "ph = ف",
+          examples: [{ en: "This graph shows monthly sales.", ar: "الرسم ده بيوضح المبيعات الشهرية." }] },
+        { word: "Chart", meaning: "تشارت — تشارت / رسم", use: "ch = تش",
+          examples: [{ en: "I added a bar chart.", ar: "ضفت bar chart." }] },
+        { word: "Schedule", meaning: "سكِجول — جدول مواعيد", use: "ch = ك",
+          examples: [{ en: "The report runs on a daily schedule.", ar: "الريبورت بيشتغل على جدول يومي." }] },
+        { word: "Technical", meaning: "تِكنِكَل — تقني", use: "ch = ك",
+          examples: [{ en: "I have strong technical skills.", ar: "عندي مهارات تقنية قوية." }] },
+        { word: "Character", meaning: "كارِكتَر — حرف / شخصية", use: "ch = ك",
+          examples: [{ en: "The name has ten characters.", ar: "الاسم فيه 10 حروف." }] },
+        { word: "Machine", meaning: "مَشين — آلة", use: "ch = ش",
+          examples: [{ en: "I'm learning machine learning.", ar: "بتعلم machine learning." }] },
+        { word: "Enough", meaning: "إناف — كفاية", use: "gh = ف",
+          examples: [{ en: "We don't have enough data.", ar: "معندناش داتا كفاية." }] },
+        { word: "Though", meaning: "ذو — مع إن", use: "gh ساكتة",
+          examples: [{ en: "The report is good, though it's slow.", ar: "الريبورت كويس، مع إنه بطيء." }] },
+        { word: "Query", meaning: "كويري — استعلام", use: "qu = كو",
+          examples: [{ en: "I wrote a query to find duplicates.", ar: "كتبت كويري تطلّع التكرار." }] },
+        { word: "Quality", meaning: "كواليتي — جودة",
+          examples: [{ en: "Data quality is very important.", ar: "جودة الداتا مهمة جداً." }] },
+        { word: "Process", meaning: "بروسِس — عملية / يعالج", use: "c قبل e = س",
+          examples: [{ en: "Explain your process step by step.", ar: "اشرح طريقتك خطوة خطوة." }] },
+        { word: "Certified", meaning: "سيرتِفايد — معتمد / معاه شهادة", use: "c قبل e = س",
+          examples: [{ en: "I'm Microsoft certified in Power BI.", ar: "معايا شهادة Microsoft في Power BI." }] }
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------
+     Pronunciation 5) Sounds Arabic speakers mix up
+     --------------------------------------------------------- */
+  {
+    title: "Sounds We Mix Up: P/B, V/F, TH",
+    titleAr: "أصوات بنلخبطها كعرب",
+    category: "Pronunciation",
+    content: [
+      { type: "list", items: [
+        "**P** مش **B**: P بتطلع معاها هوا من بُقّك. حط إيدك قدام بُقّك: مع P تحس بالهوا، مع B لأ.",
+        "**V** مش **F**: سنانك اللي فوق على شفايفك اللي تحت، وصوتك يشتغل (زي ڤ).",
+        "**TH** ليها صوتين: **ث** زي think و **ذ** زي this. حط طرف لسانك بين سنانك."
+      ]},
+      { type: "vocab", items: [
+        { word: "People", meaning: "بيبِل — ناس", use: "P مش B",
+          examples: [{ en: "I work with people from different teams.", ar: "بشتغل مع ناس من تيمز مختلفة." }] },
+        { word: "Problem", meaning: "بروبلِم — مشكلة", use: "P في الأول، B في النص",
+          examples: [{ en: "I solved the problem with SQL.", ar: "حليت المشكلة بـ SQL." }] },
+        { word: "Report", meaning: "ريبورت — تقرير", use: "P مش B",
+          examples: [{ en: "I built a daily report.", ar: "عملت ريبورت يومي." }] },
+        { word: "Power BI", meaning: "باوَر بي آي", use: "P مش B",
+          examples: [{ en: "I'm certified in Power BI.", ar: "معايا شهادة في Power BI." }] },
+        { word: "Value", meaning: "ڤاليو — قيمة", use: "V مش F",
+          examples: [{ en: "Remove the null values.", ar: "شيل القيم الفاضية." }] },
+        { word: "Visual", meaning: "ڤيژوال — مرئي / ڤيجوال", use: "V مش F",
+          examples: [{ en: "Add a visual to the report.", ar: "ضيف visual للريبورت." }] },
+        { word: "Very", meaning: "ڤيري — جداً", use: "V مش F",
+          examples: [{ en: "That's very close to demand planning.", ar: "ده قريب جداً من تخطيط الطلب." }] },
+        { word: "Think", meaning: "ثينك — يفكر", use: "TH = ث",
+          examples: [{ en: "I think the data is clean.", ar: "أعتقد إن الداتا نضيفة." }] },
+        { word: "Three / Thousand", meaning: "ثري / ثاوزَند — 3 / ألف", use: "TH = ث مش ت أو س",
+          examples: [{ en: "We have three thousand rows.", ar: "عندنا 3000 صف." }] },
+        { word: "This / That", meaning: "ذِس / ذات — ده / دا", use: "TH = ذ مش د أو ز",
+          examples: [{ en: "This is the final version.", ar: "دي النسخة النهائية." }] }
+      ]}
+    ]
+  },
+
+  /* ---------------------------------------------------------
+     Pronunciation 6) Data Analysis words
+     --------------------------------------------------------- */
+  {
+    title: "Data Words People Mispronounce",
+    titleAr: "كلمات الداتا اللي ناس كتير بتغلط في نطقها",
+    category: "Pronunciation",
+    content: [
+      { type: "text", text: "كلمات هتقولها في كل إنترفيو. خلي بالك من **مكان الضغط**: المقطع اللي بيتقال أعلى، ومكتوب في الشرح." },
+      { type: "vocab", items: [
+        { word: "Data", meaning: "ديتا أو داتا — بيانات", use: "الاتنين صح: ديتا أمريكاني أكتر",
+          examples: [{ en: "I clean the data before analysis.", ar: "بنضّف الداتا قبل التحليل." }] },
+        { word: "Analyst", meaning: "آنَلِست — محلل", use: "الضغط على أول مقطع: AN-a-lyst",
+          examples: [{ en: "I'm a data analyst.", ar: "أنا داتا أناليست." }] },
+        { word: "Analysis", meaning: "أنالِسِس — تحليل", use: "الضغط على التاني: a-NAL-y-sis",
+          examples: [{ en: "The analysis shows a clear trend.", ar: "التحليل بيوضح اتجاه واضح." }] },
+        { word: "Analyze", meaning: "آنَلايز — يحلل", use: "الضغط على الأول: AN-a-lyze",
+          examples: [{ en: "I analyze sales data every week.", ar: "بحلل داتا المبيعات كل أسبوع." }] },
+        { word: "Analytics", meaning: "آنَلِتِكس — تحليلات", use: "الضغط على LY: an-a-LYT-ics",
+          examples: [{ en: "I'm interested in data analytics.", ar: "مهتم بتحليل الداتا." }] },
+        { word: "SQL", meaning: "سيكوِل أو إس-كيو-إل", use: "الاتنين مقبولين",
+          examples: [{ en: "I write SQL queries every day.", ar: "بكتب SQL queries كل يوم." }] },
+        { word: "Inventory", meaning: "إنڤِنتوري — مخزون", use: "الضغط على أول مقطع: IN-ven-to-ry",
+          examples: [{ en: "I built an inventory report.", ar: "عملت ريبورت مخزون." }] },
+        { word: "Procurement", meaning: "بروكيورمِنت — مشتريات", use: "الضغط على CURE",
+          examples: [{ en: "I worked on procurement reports.", ar: "اشتغلت على ريبورتات المشتريات." }] },
+        { word: "Aggregate", meaning: "آجريجِت (اسم) / آجريجيت (فعل) — تجميع",
+          examples: [{ en: "I aggregate data by category.", ar: "بجمّع الداتا حسب الفئة." }] },
+        { word: "Category", meaning: "كاتِجوري — فئة", use: "الضغط على أول مقطع",
+          examples: [{ en: "Sales by category.", ar: "المبيعات حسب الفئة." }] },
+        { word: "Insight", meaning: "إنسايت — استنتاج / رؤية", use: "الضغط على IN",
+          examples: [{ en: "I turn data into insights.", ar: "بحوّل الداتا لاستنتاجات." }] },
+        { word: "Budget", meaning: "باجِت — ميزانية", use: "مش «بودجيت»",
+          examples: [{ en: "I built a budget report.", ar: "عملت ريبورت ميزانية." }] },
+        { word: "Determine", meaning: "ديتيرمِن — يحدد", use: "آخرها «مِن» مش «ماين»",
+          examples: [{ en: "We need to determine the cause.", ar: "محتاجين نحدد السبب." }] },
+        { word: "Comfortable", meaning: "كَمفتَبِل — مرتاح", use: "بتتنطق 3 مقاطع بس",
+          examples: [{ en: "I'm comfortable with Excel and SQL.", ar: "أنا مرتاح في Excel و SQL." }] },
+        { word: "Hire", meaning: "هايَر — يعيّن / يوظّف",
+          examples: [{ en: "Why should we hire you?", ar: "ليه المفروض نعيّنك؟" }] },
+        { word: "Excel", meaning: "إكسِل", use: "الضغط على CEL: ex-CEL",
+          examples: [{ en: "I use Excel for quick analysis.", ar: "بستخدم Excel للتحليل السريع." }] }
+      ]},
+      { type: "note", text: "طريقة المذاكرة: دوس 🔊 على الكلمة، قولها 3 مرات، وبعدين قول المثال كله. ابدأ بسرعة 0.75×." }
+    ]
   }
 ];
