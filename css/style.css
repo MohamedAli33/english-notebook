@@ -315,6 +315,41 @@ th { background: var(--surface-2); font-weight: 600; }
 .tipcard .meta .badge { margin-inline-start: 0; }
 .tip-icon { font-size: 20px; }
 
+/* Answer rules box */
+details.rules { padding: 0; margin-bottom: 16px; border-color: color-mix(in srgb, var(--green) 45%, var(--border)); }
+details.rules > summary {
+  list-style: none; cursor: pointer; padding: 14px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+details.rules > summary::-webkit-details-marker { display: none; }
+.rules-title { font-weight: 700; font-size: 16px; color: var(--green); }
+.rules-body { padding: 0 18px 16px; border-top: 1px solid var(--border); }
+.rules-intro { margin: 12px 0; text-align: right; }
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.rule { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; }
+.rule h4 { margin: 0 0 4px; font-size: 15px; text-align: right; }
+.rule p { margin: 0 0 8px; font-size: 14px; color: var(--muted); text-align: right; }
+.rule .example { background: var(--surface); margin: 6px 0 0; }
+.pattern {
+  font-family: ui-monospace, Consolas, monospace; font-size: 13.5px;
+  background: var(--surface); border: 1px dashed var(--green);
+  border-radius: 8px; padding: 7px 10px; margin-bottom: 4px;
+}
+.slot { color: var(--green); font-weight: 700; }
+.starters-title { margin: 16px 0 8px; font-size: 15px; text-align: right; }
+.starters { display: flex; flex-wrap: wrap; gap: 6px; }
+.starter {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border-radius: 999px; padding: 3px 12px 3px 4px; font-size: 14px;
+}
+.starter .say-sm { margin-top: 0; }
+.badge.topic { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+@media (max-width: 760px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  details.rules > summary { padding: 12px 14px; }
+  .rules-body { padding: 0 14px 14px; }
+}
+
 /* Interview */
 .qa .q { font-size: 18.5px; font-weight: 600; margin: 4px 0 12px; }
 .qa-actions { display: flex; flex-wrap: wrap; gap: 8px; }

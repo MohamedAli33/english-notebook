@@ -219,7 +219,7 @@
   ];
   const state = {
     english: { q: '', cat: 'All' },
-    interview: { q: '', cat: store.get('iv-cat', 'SQL') },
+    interview: { q: '', cat: store.get('iv-cat', 'SQL'), topic: 'All' },
     phrases: { q: '', cat: 'All' },
     tips: { q: '', cat: 'All' },
   };
@@ -229,8 +229,10 @@
   function filtered(section) {
     const { q, cat } = state[section];
     const needle = q.trim().toLowerCase();
+    const topic = section === 'interview' ? state.interview.topic : 'All';
     return DATA[section].filter((item) =>
       (cat === 'All' || item.category === cat) &&
+      (topic === 'All' || item.topic === topic) &&
       (!needle || JSON.stringify(item).toLowerCase().includes(needle))
     );
   }
@@ -245,6 +247,12 @@
         return `<button class="chip subtab${state.interview.cat === c ? ' active' : ''}" role="tab" data-cat="${esc(c)}" data-section="interview">
           <span class="st-icon">${t.icon}</span><span>${esc(c)}</span><em>${n}</em></button>`;
       }).join('');
+      // topic chips inside the current sub-section (e.g. Data Modeling / Power Query / DAX)
+      const topicsHere = [...new Set(DATA.interview.filter((i) => i.category === state.interview.cat).map((i) => i.topic).filter(Boolean))];
+      $('#topics-interview').innerHTML = topicsHere.length > 1
+        ? ['All', ...topicsHere].map((t) =>
+            `<button class="chip${state.interview.topic === t ? ' active' : ''}" data-topic="${esc(t)}">${t === 'All' ? 'All · الكل' : esc(t)}</button>`).join('')
+        : '';
       return;
     }
     const cats = ['All', ...new Set(DATA[section].map((i) => i.category).filter(Boolean))];
@@ -337,6 +345,7 @@
       <article class="card qa" data-card>
         <div class="meta">
           ${it.category ? `<span class="badge">${esc(it.category)}</span>` : ''}
+          ${it.topic ? `<span class="badge topic">${esc(it.topic)}</span>` : ''}
           ${it.level ? `<span class="level">${esc(it.level)}</span>` : ''}
           ${starBtn(key)}
         </div>
@@ -406,6 +415,47 @@
   }
 
   const RENDER = { english: renderEnglish, interview: renderInterview, phrases: renderPhrases, tips: renderTips };
+
+  /* ---------- Answer rules (top of the interview section) ---------- */
+  function renderRules() {
+    const R = window.ANSWER_RULES, box = $('#answer-rules');
+    if (!R || !box) { if (box) box.hidden = true; return; }
+    // [slot] in a pattern -> highlighted placeholder
+    const pat = (p) => esc(p).replace(/\[([^\]]+)\]/g, '<span class="slot">$1</span>');
+    box.open = store.get('rules-open', true);
+    box.innerHTML = `
+      <summary>
+        <span class="rules-title ar">📏 قواعد الإجابة — إزاي تبدأ أي إجابة</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="rules-body">
+        <p class="ar rules-intro">${md(R.intro)}</p>
+        <div class="rules-grid">
+          ${R.rules.map((r) => `
+            <div class="rule">
+              <h4 class="ar">${esc(r.title)}</h4>
+              ${r.text ? `<p class="ar">${md(r.text)}</p>` : ''}
+              ${r.pattern ? `<div class="pattern" dir="ltr">${pat(r.pattern)}</div>` : ''}
+              ${(r.examples || []).map((ex) => `
+                <div class="example" dir="ltr" data-card>
+                  <button class="say" data-say=".say-text" title="اسمع">🔊</button>
+                  <div><span class="say-text">${line(ex)}</span></div>
+                </div>`).join('')}
+            </div>`).join('')}
+        </div>
+        ${R.starters ? `
+          <h4 class="ar starters-title">🚀 جمل تبدأ بيها</h4>
+          <div class="starters" dir="ltr">
+            ${R.starters.map((s) => `
+              <span class="starter" data-card>
+                <button class="say say-sm" data-say=".say-text" title="اسمع">🔊</button>
+                <span class="say-text">${line(s)}</span>
+              </span>`).join('')}
+          </div>` : ''}
+      </div>`;
+    box.addEventListener('toggle', () => store.set('rules-open', box.open));
+  }
+  renderRules();
 
   /* =========================================================
      Global word search (header)
@@ -486,7 +536,7 @@
     const s = p.section;
     state[s].q = '';
     state[s].cat = s === 'interview' ? (p.cat || state.interview.cat) : 'All';
-    if (s === 'interview') store.set('iv-cat', state[s].cat);
+    if (s === 'interview') { state.interview.topic = 'All'; store.set('iv-cat', state[s].cat); }
     const inp = $(`.search[data-for="${s}"]`); if (inp) inp.value = '';
     renderChips(s); RENDER[s]();
     history.replaceState(null, '', '#' + s);
@@ -541,11 +591,19 @@
 
   document.addEventListener('click', (e) => {
     // category chips
+    // topic chips (interview)
+    const tchip = e.target.closest('[data-topic]');
+    if (tchip) {
+      state.interview.topic = tchip.dataset.topic;
+      Speech.stop();
+      renderChips('interview'); renderInterview();
+      return;
+    }
     const chip = e.target.closest('.chip');
     if (chip) {
       const s = chip.dataset.section;
       state[s].cat = chip.dataset.cat;
-      if (s === 'interview') { store.set('iv-cat', state[s].cat); Speech.stop(); }
+      if (s === 'interview') { state.interview.topic = 'All'; store.set('iv-cat', state[s].cat); Speech.stop(); }
       renderChips(s); RENDER[s]();
       return;
     }
